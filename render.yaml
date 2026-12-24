@@ -1,0 +1,14 @@
+services:
+  - type: web
+    name: qq-gemini-bot
+    runtime: python
+    plan: free
+    buildCommand: pip install -r requirements.txt
+    startCommand: gunicorn app:app --bind 0.0.0.0:$PORT --threads 8
+    envVars:
+      - key: QQ_APP_ID
+        sync: false
+      - key: QQ_APP_SECRET
+        sync: false
+      - key: GEMINI_API_KEY
+        sync: false
